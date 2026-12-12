@@ -1,0 +1,11 @@
+# GlowBook Uganda is a Django app. Netlify can't run a Django server, so the
+# build renders the public pages (home, services, about, contact, robots.txt,
+# sitemap.xml) to static HTML and publishes them with the CSS, JS and images.
+#
+# The build installs its own Python dependencies from requirements.txt, so it
+# works even when Netlify's automatic pip install step doesn't run. It skips
+# psycopg2-binary and gunicorn: the export uses a throwaway SQLite database and
+# never starts a server, and psycopg2-binary 2.9.10 can't install on Python 3.14.
+[build]
+  command = "grep -v -i -e '^psycopg2' -e '^gunicorn' requirements.txt | python -m pip install -r /dev/stdin && python scripts/export_static_site.py dist"
+  publish = "dist"

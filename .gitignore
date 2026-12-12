@@ -43,3 +43,6 @@ htmlcov/
 *.log
 *.bak
 *.orig
+
+# Netlify static export output
+dist/
